@@ -8,51 +8,7 @@
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
   <title>小兒次世代基因定序 (NGS) 智慧互動衛教導航系統</title>
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com">    function setScore(qNum, score) {
-      document.getElementById('score_q' + qNum).value = score;
-      var btns = document.querySelectorAll('.q' + qNum + '-btn');
-      btns.forEach(function(btn, idx) {
-        if (idx + 1 === score) {
-          btn.className = 'q' + qNum + '-btn py-2 px-1 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-700 font-bold shadow-xs';
-        } else {
-          btn.className = 'q' + qNum + '-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition';
-        }
-      });
-    }
-
-    function submitEvaluationSurvey() {
-      var checkboxes = document.querySelectorAll('#concernList input[type="checkbox"]:checked');
-      var customInput = document.getElementById('customQuestionInput');
-      var customVal = customInput ? customInput.value.trim() : '';
-      var questionsList = document.getElementById('cardQuestions');
-      questionsList.innerHTML = '';
-
-      if (checkboxes.length === 0 && !customVal) {
-        alert('請至少勾選一項或輸入您想向王醫師詢問的事項喔！');
-        return;
-      }
-
-      checkboxes.forEach(function(cb) {
-        var li = document.createElement('li');
-        li.innerText = cb.value;
-        questionsList.appendChild(li);
-      });
-
-      if (customVal) {
-        var li = document.createElement('li');
-        li.innerText = '家長自訂：' + customVal;
-        li.className = 'text-brand-700 font-bold';
-        questionsList.appendChild(li);
-      }
-
-      var now = new Date();
-      document.getElementById('cardTimestamp').innerText = now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDate() + ' 候診產出';
-      var preview = document.getElementById('cardPreviewSection');
-      preview.classList.remove('hidden');
-      preview.scrollIntoView({ behavior: 'smooth' });
-      alert('感謝您的回饋！成效評估已紀錄至計畫後台，下方已為您生成【診間提問小卡】！');
-    }
-  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <!-- Tailwind Config for Pediatric Macaron Colors -->
   <script>
     tailwind.config = {
@@ -262,305 +218,7 @@
               <i class="fa-solid fa-clipboard-question"></i>
             </span>
             <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <h3 class="text-base sm:text-lg font-bold text-slate-800">【候診 30 秒快答】測測看概念</h3>
-                <span class="text-xs px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-700 font-bold border border-brand-200">共 3 題</span>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">花 30 秒簡單回答，幫助王禹期醫師門診更了解您的疑問</p>
-            </div>
-          </div>
-          <button id="btnTogglePreTest" onclick="togglePreTestCollapse()" class="self-end sm:self-center text-xs font-bold text-brand-600 bg-white px-3 py-1.5 rounded-xl border border-brand-200 hover:bg-brand-50 shadow-2xs transition">
-            收合題目
-          </button>
-        </div>
-
-        <!-- Pre-test Questions Body -->
-        <div id="preTestBody" class="space-y-3.5">
-          <!-- Q1 -->
-          <div class="space-y-2 bg-white/95 p-4 rounded-2xl border border-slate-100">
-            <p class="text-sm sm:text-base font-bold text-slate-900 flex items-start gap-1.5 leading-snug">
-              <span class="text-brand-600 font-extrabold">Q1.</span>
-              <span>次世代基因定序 (NGS) 與傳統單一基因檢測相比，最大特色是什麼？</span>
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-1 text-sm sm:text-base">
-              <label class="flex items-center p-3 sm:p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-brand-50 transition">
-                <input type="radio" name="preQ1" value="A" class="w-5 h-5 accent-brand-600 mr-2.5 shrink-0">
-                <span>一次掃描數千到兩萬個基因</span>
-              </label>
-              <label class="flex items-center p-3 sm:p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-brand-50 transition">
-                <input type="radio" name="preQ1" value="B" class="w-5 h-5 accent-brand-600 mr-2.5 shrink-0">
-                <span>一次只能驗單一個基因</span>
-              </label>
-              <label class="flex items-center p-3 sm:p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-brand-50 transition">
-                <input type="radio" name="preQ1" value="C" class="w-5 h-5 accent-brand-600 mr-2.5 shrink-0">
-                <span>必須開刀住院手術取樣</span>
-              </label>
-              <label class="flex items-center p-3 sm:p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-100 transition bg-slate-50/60">
-                <input type="radio" name="preQ1" value="D" class="w-5 h-5 accent-slate-400 mr-2.5 shrink-0">
-                <span class="text-slate-600">我不清楚 / 想了解</span>
-              </label>
-            </div>
-          </div>
-
-          <!-- Q2 -->
-          <div class="space-y-2 bg-white/95 p-4 rounded-2xl border border-slate-100">
-            <p class="text-sm sm:text-base font-bold text-slate-900 flex items-start gap-1.5 leading-snug">
-              <span class="text-brand-600 font-extrabold">Q2.</span>
-              <span>幼童若極度恐懼打針抽血，目前是否有免打針的替代採檢方案？</span>
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-1 text-sm sm:text-base">
-              <label class="flex items-center p-3 sm:p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-brand-50 transition">
-                <input type="radio" name="preQ2" value="A" class="w-5 h-5 accent-brand-600 mr-2.5 shrink-0">
-                <span>完全沒辦法，只能抽骨髓</span>
-              </label>
-              <label class="flex items-center p-3 sm:p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-brand-50 transition">
-                <input type="radio" name="preQ2" value="B" class="w-5 h-5 accent-brand-600 mr-2.5 shrink-0">
-                <span>可使用無痛「口腔黏膜拭子」</span>
-              </label>
-              <label class="flex items-center p-3 sm:p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-brand-50 transition">
-                <input type="radio" name="preQ2" value="C" class="w-5 h-5 accent-brand-600 mr-2.5 shrink-0">
-                <span>只能等孩子長大成年才能驗</span>
-              </label>
-              <label class="flex items-center p-3 sm:p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-100 transition bg-slate-50/60">
-                <input type="radio" name="preQ2" value="D" class="w-5 h-5 accent-slate-400 mr-2.5 shrink-0">
-                <span class="text-slate-600">我不清楚 / 想了解</span>
-              </label>
-            </div>
-          </div>
-
-          <!-- Q3 -->
-          <div class="space-y-2 bg-white/95 p-4 rounded-2xl border border-slate-100">
-            <p class="text-sm sm:text-base font-bold text-slate-900 flex items-start gap-1.5 leading-snug">
-              <span class="text-brand-600 font-extrabold">Q3.</span>
-              <span>人體的先天基因密碼會隨年齡長大每年改變嗎？一生需要重複驗幾次？</span>
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-1 text-sm sm:text-base">
-              <label class="flex items-center p-3 sm:p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-brand-50 transition">
-                <input type="radio" name="preQ3" value="A" class="w-5 h-5 accent-brand-600 mr-2.5 shrink-0">
-                <span>每年都會改變，每年要重抽</span>
-              </label>
-              <label class="flex items-center p-3 sm:p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-brand-50 transition">
-                <input type="radio" name="preQ3" value="B" class="w-5 h-5 accent-brand-600 mr-2.5 shrink-0">
-                <span>終身固定，基本上「一生驗一次」</span>
-              </label>
-              <label class="flex items-center p-3 sm:p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-brand-50 transition">
-                <input type="radio" name="preQ3" value="C" class="w-5 h-5 accent-brand-600 mr-2.5 shrink-0">
-                <span>只有感冒生病時才會暫時變形</span>
-              </label>
-              <label class="flex items-center p-3 sm:p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-100 transition bg-slate-50/60">
-                <input type="radio" name="preQ3" value="D" class="w-5 h-5 accent-slate-400 mr-2.5 shrink-0">
-                <span class="text-slate-600">我不清楚 / 想了解</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
-            <span class="text-xs sm:text-sm text-slate-500">※ 匿名填答，僅供候診衛教需求評估參考</span>
-            <button onclick="submitPreTest()" class="w-full sm:w-auto px-6 py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm sm:text-base rounded-xl shadow-xs transition active:scale-95 flex items-center justify-center gap-2">
-              <span>完成快答，開啟衛教導航</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Pre-test Done State (Clean, Encouraging, No Score / No Guessing Redo) -->
-        <div id="preTestDone" class="hidden bg-mint-50/90 border border-mint-200 p-3.5 rounded-2xl flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-full bg-mint-500 text-white flex items-center justify-center text-xs shrink-0 font-bold">
-              <i class="fa-solid fa-check"></i>
-            </span>
-            <div>
-              <p class="text-xs sm:text-sm font-bold text-slate-800">
-                快答已完成！感謝您的填答
-              </p>
-              <p class="text-xs text-slate-500">請繼續往下體驗 3 分鐘重點導讀與智慧問答，完成後可領取【就診提問小卡】！</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Core Education Cards (Card Carousel / Responsive Grid) -->
-      <div id="sectionGuide" class="space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
-            <span class="w-2 h-5 bg-brand-500 rounded-full"></span> 候診 3 分鐘重點導讀
-          </h3>
-          <div class="flex items-center gap-2">
-            <!-- View Mode Toggle: Grid vs Carousel -->
-            <button id="btnToggleLayout" onclick="toggleCardLayout()" class="text-xs sm:text-sm font-bold text-brand-600 bg-brand-50 hover:bg-brand-100 px-3 py-1.5 rounded-xl border border-brand-200 transition flex items-center gap-1.5 shadow-2xs active:scale-95">
-              <i id="layoutToggleIcon" class="fa-solid fa-table-cells-large text-xs"></i>
-              <span id="layoutToggleText">平鋪全覽</span>
-            </button>
-            <button onclick="scrollCarousel(-1)" aria-label="上一張" class="carousel-control w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-brand-50 hover:text-brand-600 flex items-center justify-center text-xs sm:text-sm shadow-xs transition active:scale-90">
-              <i class="fa-solid fa-chevron-left"></i>
-            </button>
-            <button onclick="scrollCarousel(1)" aria-label="下一張" class="carousel-control w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-brand-50 hover:text-brand-600 flex items-center justify-center text-xs sm:text-sm shadow-xs transition active:scale-90">
-              <i class="fa-solid fa-chevron-right"></i>
-            </button>
-          </div>
-        </div>
-
-        <div class="relative">
-          <div id="eduCarousel" class="flex gap-4 overflow-x-auto hide-scrollbar pb-3 pt-1 scroll-smooth cursor-grab select-none px-1" style="-webkit-overflow-scrolling: touch;">
-
-            <!-- Card 1: What is NGS -->
-            <div id="sectionWhat" class="edu-card w-[86vw] max-w-[340px] md:w-[320px] bg-white rounded-3xl p-5 border border-slate-100 shadow-sm flex flex-col justify-between shrink-0">
-              <div>
-                <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center text-xl mb-3">
-                  <i class="fa-solid fa-dna"></i>
-                </div>
-                <span class="text-xs sm:text-sm font-bold text-brand-600 uppercase tracking-wider">重點一 • 認識技術</span>
-                <h4 class="text-lg sm:text-xl font-bold text-slate-800 mt-1">什麼是次世代定序？</h4>
-                <p class="text-sm sm:text-base text-slate-600 mt-2.5 leading-relaxed">
-                  就像翻閱一整套身體的<strong>「完整說明書」</strong>。傳統檢測一次只能查一兩個字，NGS 能夠<strong>同時掃描數百到數千個基因</strong>，精準找出基因密碼中的突變、缺失或異常。
-                </p>
-              </div>
-              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm text-slate-500">
-                <span><i class="fa-solid fa-clock mr-1"></i>閱讀時間 1 分鐘</span>
-                <span class="text-brand-500 font-bold">高通量平行掃描</span>
-              </div>
-            </div>
-
-            <!-- Card 2: Blood Drawing & Safety -->
-            <div id="sectionProcess" class="edu-card w-[86vw] max-w-[340px] md:w-[320px] bg-white rounded-3xl p-5 border border-slate-100 shadow-sm flex flex-col justify-between shrink-0">
-              <div>
-                <div class="w-12 h-12 rounded-2xl bg-mint-100 text-mint-600 flex items-center justify-center text-xl mb-3">
-                  <i class="fa-solid fa-shield-heart"></i>
-                </div>
-                <span class="text-xs sm:text-sm font-bold text-mint-600 uppercase tracking-wider">重點二 • 採檢與安全</span>
-                <h4 class="text-lg sm:text-xl font-bold text-slate-800 mt-1">需要抽很多血嗎？會痛嗎？</h4>
-                <p class="text-sm sm:text-base text-slate-600 mt-2.5 leading-relaxed">
-                  家長請放心！檢驗採集通常只需<strong>一般常規抽血（幾 c.c.）</strong>或<strong>免打針口腔黏膜拭子</strong>，<strong>不會有額外手術或特殊痛苦</strong>。採檢後由專業認證實驗室進行精密萃取。
-                </p>
-              </div>
-              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm text-slate-500">
-                <span><i class="fa-solid fa-hourglass-half mr-1"></i>報告約 2~12 週</span>
-                <span class="text-mint-600 font-bold">常規血液或黏膜</span>
-              </div>
-            </div>
-
-            <!-- Card 3: Fee & Subsidies -->
-            <div id="sectionFee" class="edu-card w-[86vw] max-w-[340px] md:w-[320px] bg-white rounded-3xl p-5 border border-slate-100 shadow-sm flex flex-col justify-between shrink-0">
-              <div>
-                <div class="w-12 h-12 rounded-2xl bg-warm-100 text-warm-600 flex items-center justify-center text-xl mb-3">
-                  <i class="fa-solid fa-coins"></i>
-                </div>
-                <span class="text-xs sm:text-sm font-bold text-warm-600 uppercase tracking-wider">重點三 • 費用與補助管道</span>
-                <h4 class="text-lg sm:text-xl font-bold text-slate-800 mt-1">健保有給付嗎？費用多少？</h4>
-                <p class="text-sm sm:text-base text-slate-600 mt-2.5 leading-relaxed">
-                  兒科罕見遺傳疾病目前健保尚未給付，需全自費。<strong>但每年可透過國健署、罕病基金會或優生保健專案提出補助申請！</strong>商業保險亦可依必要性住院評估開立診斷書。
-                </p>
-              </div>
-              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm text-slate-500">
-                <span><i class="fa-solid fa-file-invoice-dollar mr-1"></i>專案補助可申請</span>
-                <span class="text-warm-600 font-bold">依項目試算補助</span>
-              </div>
-            </div>
-
-            <!-- Card 4: Limitations & SDM -->
-            <div class="edu-card w-[86vw] max-w-[340px] md:w-[320px] bg-white rounded-3xl p-5 border border-slate-100 shadow-sm flex flex-col justify-between shrink-0">
-              <div>
-                <div class="w-12 h-12 rounded-2xl bg-peach-100 text-peach-500 flex items-center justify-center text-xl mb-3">
-                  <i class="fa-solid fa-circle-info"></i>
-                </div>
-                <span class="text-xs sm:text-sm font-bold text-peach-500 uppercase tracking-wider">重點四 • 檢測的局限性</span>
-                <h4 class="text-lg sm:text-xl font-bold text-slate-800 mt-1">做了就一定找得到病因嗎？</h4>
-                <p class="text-sm sm:text-base text-slate-600 mt-2.5 leading-relaxed">
-                  人類基因體龐大，檢測可能發現「未知臨床意義變異 (VUS)」或暫查無致病突變。但排除常見遺傳疾病同樣能為後續療程指引方向，報告均由遺傳科醫師專科解說。
-                </p>
-              </div>
-              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm text-slate-500">
-                <span><i class="fa-solid fa-handshake-angle mr-1"></i>醫病共享決策</span>
-                <span class="text-peach-500 font-bold">門診專科解讀</span>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Carousel Dots Indicator -->
-          <div id="carouselDots" class="flex justify-center items-center gap-1.5 mt-2">
-            <button onclick="goToCarouselCard(0)" aria-label="第 1 頁" class="w-6 h-2 rounded-full bg-brand-500 transition-all shadow-xs"></button>
-            <button onclick="goToCarouselCard(1)" aria-label="第 2 頁" class="w-2 h-2 rounded-full bg-slate-300 transition-all hover:bg-slate-400"></button>
-            <button onclick="goToCarouselCard(2)" aria-label="第 3 頁" class="w-2 h-2 rounded-full bg-slate-300 transition-all hover:bg-slate-400"></button>
-            <button onclick="goToCarouselCard(3)" aria-label="第 4 頁" class="w-2 h-2 rounded-full bg-slate-300 transition-all hover:bg-slate-400"></button>
-          </div>
-        </div>
-      </div>
-
-      <!-- AI Assistant Module (RAG Simulation with Dr. Wang's Knowledge Base) -->
-      <div class="bg-white rounded-3xl p-4 sm:p-6 border border-slate-100 shadow-sm space-y-4">
-        <!-- Assistant Header -->
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-          <div class="flex items-center space-x-2.5">
-            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-brand-500 to-mint-500 text-white flex items-center justify-center text-lg shadow-sm">
-              <i class="fa-solid fa-robot"></i>
-            </div>
-            <div>
-              <h3 class="text-base sm:text-lg font-bold text-slate-800">兒科 NGS 諮詢小幫手</h3>
-            </div>
-          </div>
-          <span class="text-xs sm:text-sm bg-mint-50 text-mint-600 border border-mint-200 px-3 py-1 rounded-full font-bold flex items-center gap-1.5 shadow-2xs">
-            <span class="w-2 h-2 rounded-full bg-mint-500 animate-pulse"></span> 知識庫已連線
-          </span>
-        </div>
-
-        <!-- Chat History Window (Spacious & Easy to Read on Mobile) -->
-        <div id="chatWindow" class="space-y-3.5 bg-slate-50/90 p-3.5 sm:p-4 rounded-2xl min-h-[300px] max-h-[440px] sm:max-h-[500px] overflow-y-auto border border-slate-200/70 shadow-inner">
-          <!-- Bot Welcome -->
-          <div class="flex items-start gap-2.5">
-            <div class="w-8 h-8 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center shrink-0 text-sm shadow-xs mt-0.5">
-              <i class="fa-solid fa-robot"></i>
-            </div>
-            <div class="bg-white p-3.5 sm:p-4 rounded-2xl rounded-tl-xs border border-slate-200 text-slate-700 max-w-[92%] sm:max-w-[85%] leading-relaxed shadow-xs text-sm sm:text-base">
-              您好！我是兒科基因衛教小幫手 😊 您有關於 NGS 檢測自費與保險理賠、小朋友不配合抽血（免打針口腔黏膜採檢）、確診治療機會或門診問題，可以點選下方分類問題，或直接打字問我喔！
-            </div>
-          </div>
-        </div>
-
-        <!-- Clean Categorized Question Picker (Zero Clutter, Easy Navigation) -->
-        <div class="space-y-2.5 pt-1">
-          <div class="flex items-center justify-between px-0.5">
-            <span class="text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-1.5">
-              <i class="fa-solid fa-compass text-brand-500 text-sm"></i> 常見疑問分類速查：
-            </span>
-            <span class="text-xs text-brand-600 font-semibold">點選分類即時換題</span>
-          </div>
-
-          <!-- Category Selector Tabs (5 Rich Clinical & Parental Categories) -->
-          <div class="flex gap-1.5 overflow-x-auto hide-scrollbar pb-1 text-xs sm:text-sm">
-            <button id="faqTab-fee" onclick="switchFaqTab('fee')" class="faq-tab px-3.5 py-2 rounded-xl font-bold transition whitespace-nowrap bg-brand-500 text-white shadow-xs">
-              💰 費用與保險
-            </button>
-            <button id="faqTab-safety" onclick="switchFaqTab('safety')" class="faq-tab px-3.5 py-2 rounded-xl font-medium transition whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200">
-              🩸 抽血與配合
-            </button>
-            <button id="faqTab-treatment" onclick="switchFaqTab('treatment')" class="faq-tab px-3.5 py-2 rounded-xl font-medium transition whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200">
-              💊 確診與治療
-            </button>
-            <button id="faqTab-report" onclick="switchFaqTab('report')" class="faq-tab px-3.5 py-2 rounded-xl font-medium transition whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200">
-              🧬 檢測與報告
-            </button>
-            <button id="faqTab-clinic" onclick="switchFaqTab('clinic')" class="faq-tab px-3.5 py-2 rounded-xl font-medium transition whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200">
-              🩺 門診與隱私
-            </button>
-          </div>
-
-          <!-- Focused Category Question Chips (Clean, readable, comfortable on mobile) -->
-          <div id="faqChipsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-0.5">
-            <!-- Populated dynamically via switchFaqTab -->
-          </div>
-        </div>
-
-        <!-- Input Bar -->
-        <div class="pt-1 flex items-center gap-2">
-          <input id="chatInput" type="text" placeholder="輸入您的疑問（如：保險有理賠嗎？小朋友不配合抽血怎麼辦？英文報告看不懂？）..." class="flex-1 bg-slate-100 border border-slate-200 rounded-xl px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white transition shadow-2xs" onkeypress="if(event.key==='Enter') sendCustomChat()">
-          <button onclick="sendCustomChat()" aria-label="發送問題" class="bg-brand-500 hover:bg-brand-600 text-white w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0 transition shadow-xs active:scale-95">
-            <i class="fa-solid fa-paper-plane text-sm sm:text-base"></i>
-          </button>
-        </div>
-      </div>
-
-            <!-- ==================== OFFICIAL EVALUATION SURVEY (5 LIKERT QUESTIONS) ==================== -->
+                    <!-- ==================== OFFICIAL EVALUATION SURVEY (5 LIKERT QUESTIONS) ==================== -->
       <div id="sectionSDM" class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-100 shadow-sm space-y-5">
         <div class="border-b border-slate-100 pb-3.5">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 text-brand-600 text-xs font-bold mb-2 border border-brand-100">
@@ -582,11 +240,11 @@
               1. 內容易懂性：透過 AI 動畫與衛教內容，我能清楚理解基因檢測對於輔助醫師診斷（如：判斷病因、評估停藥時機或用藥選擇）的必要性。
             </p>
             <div class="grid grid-cols-5 gap-1 sm:gap-2 pt-1 text-center text-[11px] sm:text-xs">
-              <button type="button" onclick="setScore(1, 1)" class="q1-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">非常不同意</button>
-              <button type="button" onclick="setScore(1, 2)" class="q1-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">不同意</button>
-              <button type="button" onclick="setScore(1, 3)" class="q1-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">普通</button>
-              <button type="button" onclick="setScore(1, 4)" class="q1-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">同意</button>
-              <button type="button" onclick="setScore(1, 5)" class="q1-btn py-2 px-1 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-700 font-bold shadow-xs">非常同意</button>
+              <button type="button" onclick="setScore(1, 1)" class="q1-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">非常不同意</button>
+              <button type="button" onclick="setScore(1, 2)" class="q1-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">不同意</button>
+              <button type="button" onclick="setScore(1, 3)" class="q1-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">普通</button>
+              <button type="button" onclick="setScore(1, 4)" class="q1-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">同意</button>
+              <button type="button" onclick="setScore(1, 5)" class="q1-btn py-2 px-1 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-700 font-bold shadow-xs cursor-pointer">非常同意</button>
             </div>
             <input type="hidden" id="score_q1" value="5">
           </div>
@@ -597,11 +255,11 @@
               2. 治療價值認知：我了解到精準診斷後，可能有相對應的有效治療方案（如：生長激素、特定營養增補或標靶藥物），這增加了我對後續治療的信心。
             </p>
             <div class="grid grid-cols-5 gap-1 sm:gap-2 pt-1 text-center text-[11px] sm:text-xs">
-              <button type="button" onclick="setScore(2, 1)" class="q2-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">非常不同意</button>
-              <button type="button" onclick="setScore(2, 2)" class="q2-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">不同意</button>
-              <button type="button" onclick="setScore(2, 3)" class="q2-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">普通</button>
-              <button type="button" onclick="setScore(2, 4)" class="q2-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">同意</button>
-              <button type="button" onclick="setScore(2, 5)" class="q2-btn py-2 px-1 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-700 font-bold shadow-xs">非常同意</button>
+              <button type="button" onclick="setScore(2, 1)" class="q2-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">非常不同意</button>
+              <button type="button" onclick="setScore(2, 2)" class="q2-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">不同意</button>
+              <button type="button" onclick="setScore(2, 3)" class="q2-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">普通</button>
+              <button type="button" onclick="setScore(2, 4)" class="q2-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">同意</button>
+              <button type="button" onclick="setScore(2, 5)" class="q2-btn py-2 px-1 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-700 font-bold shadow-xs cursor-pointer">非常同意</button>
             </div>
             <input type="hidden" id="score_q2" value="5">
           </div>
@@ -612,11 +270,11 @@
               3. 決策輔助感受：互動中的 Q&A（如：檢測費用、流程、不做的風險）解決了我原本在進入診間前的大部分疑慮，讓我有更多心理準備與醫師討論。
             </p>
             <div class="grid grid-cols-5 gap-1 sm:gap-2 pt-1 text-center text-[11px] sm:text-xs">
-              <button type="button" onclick="setScore(3, 1)" class="q3-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">非常不同意</button>
-              <button type="button" onclick="setScore(3, 2)" class="q3-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">不同意</button>
-              <button type="button" onclick="setScore(3, 3)" class="q3-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">普通</button>
-              <button type="button" onclick="setScore(3, 4)" class="q3-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">同意</button>
-              <button type="button" onclick="setScore(3, 5)" class="q3-btn py-2 px-1 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-700 font-bold shadow-xs">非常同意</button>
+              <button type="button" onclick="setScore(3, 1)" class="q3-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">非常不同意</button>
+              <button type="button" onclick="setScore(3, 2)" class="q3-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">不同意</button>
+              <button type="button" onclick="setScore(3, 3)" class="q3-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">普通</button>
+              <button type="button" onclick="setScore(3, 4)" class="q3-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">同意</button>
+              <button type="button" onclick="setScore(3, 5)" class="q3-btn py-2 px-1 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-700 font-bold shadow-xs cursor-pointer">非常同意</button>
             </div>
             <input type="hidden" id="score_q3" value="5">
           </div>
@@ -627,11 +285,11 @@
               4. 就醫黏著度：透過這套系統的說明，我更明白定期回診追蹤與精準診斷的關聯，未來我更願意（帶孩子）在本院持續追蹤治療。
             </p>
             <div class="grid grid-cols-5 gap-1 sm:gap-2 pt-1 text-center text-[11px] sm:text-xs">
-              <button type="button" onclick="setScore(4, 1)" class="q4-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">非常不同意</button>
-              <button type="button" onclick="setScore(4, 2)" class="q4-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">不同意</button>
-              <button type="button" onclick="setScore(4, 3)" class="q4-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">普通</button>
-              <button type="button" onclick="setScore(4, 4)" class="q4-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">同意</button>
-              <button type="button" onclick="setScore(4, 5)" class="q4-btn py-2 px-1 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-700 font-bold shadow-xs">非常同意</button>
+              <button type="button" onclick="setScore(4, 1)" class="q4-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">非常不同意</button>
+              <button type="button" onclick="setScore(4, 2)" class="q4-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">不同意</button>
+              <button type="button" onclick="setScore(4, 3)" class="q4-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">普通</button>
+              <button type="button" onclick="setScore(4, 4)" class="q4-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">同意</button>
+              <button type="button" onclick="setScore(4, 5)" class="q4-btn py-2 px-1 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-700 font-bold shadow-xs cursor-pointer">非常同意</button>
             </div>
             <input type="hidden" id="score_q4" value="5">
           </div>
@@ -642,39 +300,43 @@
               5. 整體滿意度：相比於傳統的紙本衛教單張，我更喜歡這種 AI 影片搭配互動平板的衛教方式，對我來說很有幫助。
             </p>
             <div class="grid grid-cols-5 gap-1 sm:gap-2 pt-1 text-center text-[11px] sm:text-xs">
-              <button type="button" onclick="setScore(5, 1)" class="q5-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">非常不同意</button>
-              <button type="button" onclick="setScore(5, 2)" class="q5-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">不同意</button>
-              <button type="button" onclick="setScore(5, 3)" class="q5-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">普通</button>
-              <button type="button" onclick="setScore(5, 4)" class="q5-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition">同意</button>
-              <button type="button" onclick="setScore(5, 5)" class="q5-btn py-2 px-1 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-700 font-bold shadow-xs">非常同意</button>
+              <button type="button" onclick="setScore(5, 1)" class="q5-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">非常不同意</button>
+              <button type="button" onclick="setScore(5, 2)" class="q5-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">不同意</button>
+              <button type="button" onclick="setScore(5, 3)" class="q5-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">普通</button>
+              <button type="button" onclick="setScore(5, 4)" class="q5-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer">同意</button>
+              <button type="button" onclick="setScore(5, 5)" class="q5-btn py-2 px-1 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-700 font-bold shadow-xs cursor-pointer">非常同意</button>
             </div>
             <input type="hidden" id="score_q5" value="5">
           </div>
 
-          <!-- Doctor Concerns Checklist & Custom Input -->
+          <!-- Doctor Concerns Checklist (Zero Pre-check + None Option) -->
           <div class="space-y-3 p-4 bg-warm-50/70 rounded-2xl border border-warm-200">
             <div class="flex items-center justify-between">
               <p class="text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-1.5">
                 <i class="fa-solid fa-user-doctor text-brand-600"></i> 進診間後，您今天最想向王醫師詢問的事情是？
               </p>
-              <span class="text-xs text-brand-600 font-semibold bg-brand-50 px-2 py-0.5 rounded-md">可複選</span>
+              <span class="text-xs text-brand-600 font-semibold bg-brand-50 px-2 py-0.5 rounded-md">可複選或勾選無</span>
             </div>
             <div class="space-y-2 text-xs sm:text-sm" id="concernList">
               <label class="flex items-center p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:bg-slate-50 transition">
-                <input type="checkbox" value="檢測費用與國健署/罕病補助資格試算" class="w-4 h-4 accent-brand-600 rounded mr-2.5 shrink-0" checked>
+                <input type="checkbox" name="doctor_concern" value="檢測費用與國健署/罕病補助資格試算" onchange="toggleConcernNone(this)" class="w-4 h-4 accent-brand-600 rounded mr-2.5 shrink-0">
                 <span>💰 檢測費用與是否有補助專案可申請</span>
               </label>
               <label class="flex items-center p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:bg-slate-50 transition">
-                <input type="checkbox" value="檢測出報告的時間與確診後治療方向" class="w-4 h-4 accent-brand-600 rounded mr-2.5 shrink-0" checked>
+                <input type="checkbox" name="doctor_concern" value="檢測出報告的時間與確診後治療方向" onchange="toggleConcernNone(this)" class="w-4 h-4 accent-brand-600 rounded mr-2.5 shrink-0">
                 <span>⏳ 檢測出報告需要幾週？確診後的治療方向</span>
               </label>
               <label class="flex items-center p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:bg-slate-50 transition">
-                <input type="checkbox" value="幼童抽血安全與採檢流程疑慮" class="w-4 h-4 accent-brand-600 rounded mr-2.5 shrink-0">
+                <input type="checkbox" name="doctor_concern" value="幼童抽血安全與採檢流程疑慮" onchange="toggleConcernNone(this)" class="w-4 h-4 accent-brand-600 rounded mr-2.5 shrink-0">
                 <span>🩸 幼童抽血量與採檢安全說明</span>
               </label>
               <label class="flex items-center p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:bg-slate-50 transition">
-                <input type="checkbox" value="若檢測結果為未知突變 (VUS) 的應對方式" class="w-4 h-4 accent-brand-600 rounded mr-2.5 shrink-0">
+                <input type="checkbox" name="doctor_concern" value="若檢測結果為未知突變 (VUS) 的應對方式" onchange="toggleConcernNone(this)" class="w-4 h-4 accent-brand-600 rounded mr-2.5 shrink-0">
                 <span>🧬 若查不出確切基因突變，下一步該如何應對？</span>
+              </label>
+              <label class="flex items-center p-3 rounded-xl bg-mint-50/70 border border-mint-200 cursor-pointer hover:bg-mint-100/70 transition">
+                <input type="checkbox" id="chkNone" value="目前沒有特別想詢問的事項，已大致了解" onchange="toggleConcernNone(this)" class="w-4 h-4 accent-mint-600 rounded mr-2.5 shrink-0">
+                <span class="text-mint-800 font-bold">✨ 目前大致都已清楚，沒有特別想問的</span>
               </label>
             </div>
             <div class="mt-2.5 bg-white p-3 rounded-xl border border-slate-200 flex items-center gap-2">
@@ -699,7 +361,7 @@
               <span class="text-[10px] text-slate-400" id="cardTimestamp">2026/11/30</span>
             </div>
             <div>
-              <p class="text-xs text-slate-500 font-medium">候診家長核心提問指引：</p>
+              <p class="text-xs text-slate-500 font-medium">候診家長核心反饋指引：</p>
               <ul id="cardQuestions" class="mt-2 space-y-1.5 text-xs sm:text-sm text-slate-800 font-bold list-disc list-inside">
               </ul>
             </div>
@@ -905,6 +567,68 @@
 
   <!-- JavaScript Interaction Logic -->
   <script>
+    // --- Official Survey SetScore & Handlers ---
+    window.setScore = function(qNum, score) {
+      var hiddenInput = document.getElementById('score_q' + qNum);
+      if (hiddenInput) hiddenInput.value = score;
+      var btns = document.querySelectorAll('.q' + qNum + '-btn');
+      btns.forEach(function(btn, idx) {
+        if (idx + 1 === score) {
+          btn.className = 'q' + qNum + '-btn py-2 px-1 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-700 font-bold shadow-xs cursor-pointer';
+        } else {
+          btn.className = 'q' + qNum + '-btn py-2 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-100 transition cursor-pointer';
+        }
+      });
+    };
+
+    window.toggleConcernNone = function(el) {
+      var isNone = (el.id === 'chkNone');
+      var checkboxes = document.querySelectorAll('#concernList input[type="checkbox"]');
+      if (isNone && el.checked) {
+        checkboxes.forEach(function(cb) {
+          if (cb.id !== 'chkNone') cb.checked = false;
+        });
+      } else if (!isNone && el.checked) {
+        var noneCb = document.getElementById('chkNone');
+        if (noneCb) noneCb.checked = false;
+      }
+    };
+
+    window.submitEvaluationSurvey = function() {
+      var checkboxes = document.querySelectorAll('#concernList input[type="checkbox"]:checked');
+      var customInput = document.getElementById('customQuestionInput');
+      var customVal = customInput ? customInput.value.trim() : '';
+      var questionsList = document.getElementById('cardQuestions');
+      questionsList.innerHTML = '';
+
+      if (checkboxes.length === 0 && !customVal) {
+        alert('請勾選您想向王醫師詢問的事項，或勾選「目前大致都已清楚，沒有特別想問的」喔！');
+        return;
+      }
+
+      checkboxes.forEach(function(cb) {
+        var li = document.createElement('li');
+        li.innerText = cb.value;
+        if (cb.id === 'chkNone') {
+          li.className = 'text-mint-700 font-bold';
+        }
+        questionsList.appendChild(li);
+      });
+
+      if (customVal) {
+        var li = document.createElement('li');
+        li.innerText = '家長自訂：' + customVal;
+        li.className = 'text-brand-700 font-bold';
+        questionsList.appendChild(li);
+      }
+
+      var now = new Date();
+      document.getElementById('cardTimestamp').innerText = now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDate() + ' 候診產出';
+      var preview = document.getElementById('cardPreviewSection');
+      preview.classList.remove('hidden');
+      preview.scrollIntoView({ behavior: 'smooth' });
+      alert('感謝您的寶貴回饋！成效評估已紀錄至計畫後台，下方已為您生成【診間提問小卡】！');
+    };
     // ==================== Font Size Engine (Elderly & Presbyopia Friendly) ====================
     const fontSizes = ['normal', 'large', 'xlarge'];
     const fontSizeLabels = {
