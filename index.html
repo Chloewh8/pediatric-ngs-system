@@ -1027,8 +1027,8 @@
       {
         id: 'benefits_major_illness',
         title: '做基因檢測的好處與意義（重大傷病/及早治療）',
-        patterns: ['重大傷病', '基因治療', '龐貝氏症', 'sma', 'aadc', '高膽固醇', '及早治療', '重大傷病卡', '停藥', '好處是什麼', '做這個的好處'],
-        coreKeywords: ['重大傷病', '重大傷病卡', '好處', '意義', '停藥', '龐貝', 'sma', '及早'],
+        patterns: ['重大傷病', '重大傷病卡', '確診好處', '及早治療好處', '停藥評估', '好處是什麼', '做這個的好處', '基因治療好處'],
+        coreKeywords: ['重大傷病', '重大傷病卡', '好處', '實質好處', '停藥'],
         conceptGroups: [
           ['重大傷病', '基因治療', '龐貝氏症', 'sma', 'aadc', '高膽固醇', '甲狀腺'],
           ['好處', '意義', '幫助', '價值', '治療', '減免', '用藥', '申請']
@@ -1040,10 +1040,10 @@
         id: 'why_test',
         title: '為什麼需要檢測？核心價值與好處',
         patterns: ['為什麼要檢測', '為什麼要做', '為什麼要驗', '為什麼要檢查', '為什麼要定序', '為什麼要ngs', '檢測目的', '定序目的', '做這個幹嘛', '有什麼好處', '有何好處', '有什麼用', '為什麼需要', '做這個有什麼用'],
-        coreKeywords: ['為什麼', '為何', '目的', '幹嘛', '用處', '價值'],
+        coreKeywords: ['為什麼要檢測', '為什麼要做', '檢測目的', '定序目的', '幹嘛', '用處', '價值'],
         conceptGroups: [
           ['為什麼', '為何', '原因', '目的', '好處', '意義', '用處', '價值', '幹嘛'],
-          ['檢測', '檢查', '做', '驗', '定序', 'ngs', '測', '基因']
+          ['檢測', '檢查', '定序', 'ngs', '驗基因', '做這個']
         ],
         weight: 5,
         answer: '<strong>為什麼需要做次世代基因定序（NGS）檢測呢？</strong><br><br>傳統的單一基因檢測就像「大海撈針」，一次只能驗一個基因，若沒驗中就必須重新抽血再送，費時又花費昂貴。<br><br><strong>NGS 檢測能一次性全面掃描數百到數千個關鍵基因</strong>，為孩子帶來三大核心價值：<br>1. <strong>提早確診、少走冤枉路</strong>：快速釐清不明原因發育遲緩、癲癇或罕見病因，把握黃金早期療育期。<br>2. <strong>精準個人化醫療與照護</strong>：許多遺傳代謝疾病具有專屬處方藥物或特殊營養配方，及早確診能把握對症下藥。<br>3. <strong>家庭遺傳與生育諮詢</strong>：明確突變型態，可協助父母評估未來生育風險與家族健康守護。<br><br>建議您可以將想確認的事項加入下方的【診間提問小卡】，進診間時與王禹期醫師詳細討論喔！'
@@ -1398,9 +1398,9 @@
         title: '為什麼會基因突變？是我害孩子生病的嗎？（新生突變與心理支持）',
         patterns: [
           '是我害的', '誰的錯', '遺傳到我', '遺傳到爸爸', '遺傳到媽媽', '家裡都沒人有病',
-          '家族沒有病史', '為什麼會突變', '突變原因', '新生突變', 'de novo', '怎麼會基因突變', '懷孕吃錯東西'
+          '家族沒有病史', '為什麼會突變', '為什麼會基因突變', '基因突變原因', '基因突變是為什麼', '突變原因', '新生突變', 'de novo', '怎麼會基因突變', '基因突變怎麼來的', '懷孕吃錯東西'
         ],
-        coreKeywords: ['害的', '自責', '誰的錯', '新生突變', 'denovo', '家族沒病史', '沒人有病', '為什麼會突變', '突變原因'],
+        coreKeywords: ['基因突變', '突變', '害的', '自責', '誰的錯', '新生突變', 'denovo', '家族沒病史', '沒人有病', '為什麼會突變', '突變原因'],
         conceptGroups: [
           ['是我', '爸爸', '媽媽', '誰的錯', '自責', '家族', '家裡', '為什麼'],
           ['害的', '遺傳', '突變', '沒病史', '沒人有病', '原因', '生病']
@@ -1434,6 +1434,82 @@
           const guardReply = '⚠️ 提醒您：醫療診斷與用藥處置涉及小朋友當前的即時生理狀況與體質，AI 小幫手無法提供個別醫療診斷或用藥建議。若孩子有急性症狀，請立即向門診王禹期醫師或急診醫護人員尋求協助！';
           appendBotMessage(guardReply);
           return;
+        }
+
+        // A2. Dedicated Medical Term & Rare Disease Mini-Encyclopedia (Handles direct follow-up queries like "龐貝氏症是什麼")
+        const medicalTermGlossary = [
+          {
+            triggers: ['龐貝氏症', '龐貝', 'pompe'],
+            name: '龐貝氏症（Pompe Disease）',
+            answer: '<strong>醫學小百科：什麼是「龐貝氏症（Pompe Disease）」？</strong><br><br>• <strong>疾病原理</strong>：一種體染色體隱性遺傳的罕見代謝疾病，因體內缺乏分解肝醣的酵素（GAA），導致肝醣在心肌與骨骼肌堆積，造成肌肉無力與心臟肥大。<br>• <strong>早期症狀</strong>：嬰兒型患者可能出現四肢軟弱無力（低肌張力）、餵食困難、呼吸急促或心臟擴大。<br>• <strong>好消息與治療</strong>：目前已有非常成熟的<strong>「酵素替代療法（ERT）」</strong>並納入健保給付！透過新生兒篩檢與基因定序越早確診、越早補充酵素，就能大幅阻止心臟與肌肉受損，讓孩子健康成長！'
+          },
+          {
+            triggers: ['脊髓性肌肉萎縮症', 'sma'],
+            name: '脊髓性肌肉萎縮症（SMA）',
+            answer: '<strong>醫學小百科：什麼是「脊髓性肌肉萎縮症（SMA）」？</strong><br><br>• <strong>疾病原理</strong>：因 <em>SMN1</em> 基因缺損或突變，導致脊髓運動神經元退化，進而引起全身肌肉漸進性無力與萎縮，是嬰幼兒常見的嚴重遺傳性神經肌肉疾病之一。<br>• <strong>好消息與劃時代治療</strong>：過去曾無藥可醫，如今已有多種有效藥物（含口服藥、脊髓注射藥物及<strong>一次性基因治療藥物 Zolgensma</strong>），台灣健保也已擴大給付！早期基因篩檢與確診是搶救運動神經元的黃金關鍵。'
+          },
+          {
+            triggers: ['aadc', '胺基酸類脫羧酶'],
+            name: 'AADC 缺乏症',
+            answer: '<strong>醫學小百科：什麼是「AADC 缺乏症」？</strong><br><br>• <strong>疾病原理</strong>：全名為「芳香族 L-胺基酸類脫羧酶缺乏症」，因 <em>DDC</em> 基因突變導致大腦無法正常合成多巴胺與血清素等關鍵神經傳導物質。<br>• <strong>常見表現</strong>：嬰幼兒時期常出現嚴重低肌張力、發展遲緩，以及特徵性的「動眼危象」（眼球不自主往上吊）。<br>• <strong>治療進展</strong>：台灣醫界在 AADC <strong>腦部基因治療</strong>領域領先全球，透過基因確診後可由遺傳與神經專科評估最適合的治療與照護方案！'
+          },
+          {
+            triggers: ['小胖威利', 'prader', 'pws'],
+            name: '小胖威利症候群（Prader-Willi Syndrome）',
+            answer: '<strong>醫學小百科：什麼是「小胖威利症候群（PWS）」？</strong><br><br>• <strong>疾病原理</strong>：源自第 15 對染色體長臂的基因缺損或「基因印記異常」（父源基因未表現）。<br>• <strong>典型表現</strong>：嬰兒期常呈現嚴重低肌張力與吸吮困難；幼兒期後轉為食慾無法控制、極易肥胖，並常伴隨身材矮小與發展遲緩。<br>• <strong>重要提醒</strong>：由於印記異常不一定能單靠一般 NGS 測出，王禹期醫師若懷疑此症，會安排專屬的<strong>甲基化檢驗（MS-MLPA）</strong>精準確認；確診後及早搭配生長激素與飲食控管，能顯著改善生活品質！'
+          },
+          {
+            triggers: ['脆折症', 'fragile x', 'x染色體脆折'],
+            name: 'X 染色體脆折症（Fragile X Syndrome）',
+            answer: '<strong>醫學小百科：什麼是「X 染色體脆折症」？</strong><br><br>• <strong>疾病原理</strong>：最常見的遺傳性智能障礙與自閉症單基因病因之一，因 X 染色體上的 <em>FMR1</em> 基因出現異常的「CGG 重複序列過度擴增」所致。<br>• <strong>重要提醒</strong>：因為屬於高度重複序列擴增，傳統常規 NGS 不一定能完整偵測，臨床上需搭配專屬的 <strong><em>FMR1</em> 重複序列基因檢測</strong>。若家族有不明原因學習障礙或自閉症病史，可於門診向王禹期醫師諮詢！'
+          },
+          {
+            triggers: ['結節性硬化症', 'tsc'],
+            name: '結節性硬化症（TSC）',
+            answer: '<strong>醫學小百科：什麼是「結節性硬化症（TSC）」？</strong><br><br>• <strong>疾病原理</strong>：因 <em>TSC1</em> 或 <em>TSC2</em> 基因突變，導致體內細胞過度生長，容易在皮膚（如白色葉狀斑）、大腦、心臟或腎臟長出良性錯構瘤。<br>• <strong>常見表現</strong>：許多患童早期以「嬰兒點頭痙攣（頑固型癲癇）」或皮膚白斑為首發症狀。<br>• <strong>精準治療</strong>：透過 NGS 確診 <em>TSC1/TSC2</em> 後，目前已有專屬的 <strong>mTOR 抑制劑標靶藥物</strong>可有效控制腫瘤與癲癇發作，並能安排定期腦部與腎臟追蹤！'
+          },
+          {
+            triggers: ['苯酮尿症', 'pku'],
+            name: '苯酮尿症（PKU）',
+            answer: '<strong>醫學小百科：什麼是「苯酮尿症（PKU）」？</strong><br><br>• <strong>疾病原理</strong>：先天性胺基酸代謝異常，因缺乏代謝「苯丙胺酸」的酵素，若未控制會在大腦累積造成不可逆的智力受損。<br>• <strong>治療與預後</strong>：這是台灣公費新生兒篩檢的重點項目！只要早期確診，透過<strong>專屬特殊低苯丙胺酸配方奶粉、飲食控制或特定輔助藥物</strong>，孩子就能擁有完全正常的智力與發展！'
+          },
+          {
+            triggers: ['黏多醣症', '粘多醣', 'mps'],
+            name: '黏多醣症（MPS）',
+            answer: '<strong>醫學小百科：什麼是「黏多醣症（MPS）」？</strong><br><br>• <strong>疾病原理</strong>：因缺乏分解黏多醣的特定酵素，導致黏多醣逐漸堆積在關節、骨骼、心臟瓣膜、呼吸道或神經系統中。<br>• <strong>治療進展</strong>：黏多醣症有多種亞型（第一至第七型），透過基因定序精準分型後，多數亞型目前已有<strong>健保給付的酵素替代療法（ERT）或造血幹細胞移植</strong>，越早介入越能保護關節與心肺功能！'
+          },
+          {
+            triggers: ['法布瑞氏症', '法布瑞', 'fabry'],
+            name: '法布瑞氏症（Fabry Disease）',
+            answer: '<strong>醫學小百科：什麼是「法布瑞氏症」？</strong><br><br>• <strong>疾病原理</strong>：X 染色體連鎖遺傳的溶小體儲積症，因 <em>GLA</em> 基因突變缺乏特定酵素，造成脂質慢慢累積在血管、心臟、腎臟與周邊神經。<br>• <strong>常見症狀與治療</strong>：部分孩子或青少年會出現手腳灼熱痛、少汗或皮膚小紅點，成年後影響心腎功能。透過基因確診後，目前已有<strong>酵素替代療法與口服伴護分子藥物</strong>可長期穩定控制！'
+          },
+          {
+            triggers: ['裘馨氏', 'dmd', '肌肉失養症'],
+            name: '裘馨氏肌肉失養症（DMD）',
+            answer: '<strong>醫學小百科：什麼是「裘馨氏肌肉失養症（DMD）」？</strong><br><br>• <strong>疾病原理</strong>：因 X 染色體上巨大的 <em>DMD</em> 基因缺失或突變，缺乏肌肉保護蛋白（Dystrophin），造成進行性肌肉無力（多發於男童，幼兒期常見小腿肥大、爬樓梯吃力、抽血肌酸激酶 CK 極高）。<br>• <strong>精準診斷價值</strong>：精確找出 <em>DMD</em> 的特定突變位置，除了類固醇與復健心肺照護外，更是評估新型<strong>外顯子跳躍療法或基因療法</strong>的必備條件！'
+          },
+          {
+            triggers: ['努南氏', 'noonan', '馬凡氏', 'marfan', '威廉斯氏', 'williams'],
+            name: '常見遺傳性發育症候群（努南氏／馬凡氏／威廉斯氏）',
+            answer: '<strong>醫學小百科：常見兒科遺傳發育症候群簡介</strong><br><br>• <strong>努南氏症候群（Noonan）</strong>：常合併身材矮小、先天性心臟病（如肺動脈瓣狹窄）與特殊臉部特徵，NGS 確診後可評估安全使用生長激素與心臟追蹤。<br>• <strong>馬凡氏症候群（Marfan）</strong>：與 <em>FBN1</em> 基因有關，特徵為身材極高瘦、手指細長、高度近視／水晶體脫位，最重要的是定期追蹤<strong>主動脈根部擴大</strong>以預防主動脈剝離。<br>• <strong>威廉斯氏症候群（Williams）</strong>：第 7 對染色體微缺失，孩子通常非常開朗愛講話，需注意主動脈瓣上狹窄與高血鈣追蹤。<br><br>若您想了解其中特定症候群的追蹤細節，歡迎加入下方【診間提問小卡】與王禹期醫師討論！'
+          },
+          {
+            triggers: ['vus', '意義未明變異', '未確定意義'],
+            name: '意義未明變異（VUS）',
+            answer: '<strong>醫學小百科：報告寫「意義未明變異（VUS）」代表什麼？需要恐慌嗎？</strong><br><br>• <strong>白話意思</strong>：VUS（Variant of Uncertain Significance）代表在基因裡發現了一處「跟多數人不太一樣的拼字差異」，但以目前全世界的醫學文獻來說，<strong>還無法 100% 確定它是「致病原因」還是「無害的個人特色」</strong>。<br>• <strong>為什麼不用恐慌？</strong>：隨著全球資料累積，多數 VUS 後來都會被證實是無害的良性變異！<br>• <strong>臨床處理方式</strong>：王禹期醫師會對照孩子的實際症狀，或建議加驗父母的檢體（Trio 比對），並在未來隔一段時間重新比對最新資料庫，請放心交給專科醫師判讀！'
+          }
+        ];
+
+        // Check if query asks specifically about a medical term / disease (and isn't primarily asking about general insurance/fee)
+        const isPureCostOrLogistics = ['費用', '多少錢', '保險', '理賠', '抽血痛', '空腹', '掛號', '門診時間'].some(k => norm.includes(k));
+        if (!isPureCostOrLogistics) {
+          for (const term of medicalTermGlossary) {
+            if (term.triggers.some(t => norm.includes(t))) {
+              const followUpHtml = `<div class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap gap-1.5"><button onclick="askBot('萬一確診有藥可以治療嗎？')" class="text-xs bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 px-2.5 py-1 rounded-xl font-bold transition">💊 確診後治療方式</button><button onclick="askBot('健保有補助嗎？費用多少？')" class="text-xs bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 px-2.5 py-1 rounded-xl font-bold transition">💰 補助與重大傷病</button><button onclick="scrollToSection('sectionSDM')" class="text-xs bg-warm-50 hover:bg-warm-100 text-warm-700 border border-warm-200 px-2.5 py-1 rounded-xl font-bold transition">📝 加入提問小卡</button></div>`;
+              appendBotMessage(term.answer + followUpHtml);
+              return;
+            }
+          }
         }
 
         // B. Intent Scoring Engine (Direct Pattern + Core Keywords + Concept Intersections)
