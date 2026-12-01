@@ -1120,7 +1120,7 @@
         id: 'pharmacogenomics',
         title: '吃藥過敏、麻醉安全與體質能測嗎？',
         patterns: ['藥物過敏', '吃藥過敏', '麻醉安全', '惡性高熱', '副作用', '體質', '藥物基因', '痛風過敏', '化療副作用', '藥物反應'],
-        coreKeywords: ['過敏', '麻醉', '惡性高熱', '吃藥', '藥物', '體質', '副作用', '痛風'],
+        coreKeywords: ['藥物過敏', '吃藥過敏', '麻醉安全', '惡性高熱', '藥物基因', '痛風過敏', '化療副作用'],
         conceptGroups: [
           ['過敏', '麻醉', '惡性高熱', '副作用', '體質', '用藥'],
           ['可以測嗎', '能驗嗎', '有沒有', '安全', '基因']
@@ -1306,18 +1306,19 @@
       },
       {
         id: 'short_stature_growth_hormone',
-        title: '身材矮小、生長遲緩與生長激素評估',
+        title: '生長激素用藥衛教：適用疾病、幾歲開始、副作用與基因檢測（王禹期醫師提供）',
         patterns: [
-          '身材矮小', '長不高', '長太矮', '生長曲線落後', '生長激素', '打生長激素', '骨齡落後',
-          '透納氏症', '身高太矮', '生長遲緩', '小孩長不高', '身高基因'
+          '生長激素', '打生長激素', '生長激素副作用', '生長激素幾歲', '生長激素有什麼幫助', '身材矮小',
+          '長不高', '長太矮', '生長曲線落後', '骨齡落後', '透納氏症', '胎兒小於妊娠年齡', 'sga',
+          '特發性身材矮小', 'iss', 'shox', '股骨頭骨骺滑脫', '生長遲緩', '小孩長不高', '身高基因'
         ],
-        coreKeywords: ['矮小', '長不高', '身高', '生長曲線', '生長激素', '骨齡', '透納氏', '生長遲緩', '太矮'],
+        coreKeywords: ['生長激素', '身材矮小', '矮小', '長不高', '身高', '生長曲線', '骨齡', '透納氏', 'sga', 'iss', 'shox', '生長遲緩', '太矮', '骨骺滑脫'],
         conceptGroups: [
-          ['身高', '矮小', '長不高', '太矮', '生長激素', '生長曲線', '骨齡', '生長遲緩'],
-          ['基因', '檢測', 'ngs', '原因', '治療', '打針', '有幫助嗎', '需要嗎']
+          ['生長激素', '身高', '矮小', '長不高', '太矮', '生長曲線', '骨齡', 'sga', 'iss', 'shox', '透納氏'],
+          ['副作用', '幾歲', '開始', '幫助', '好處', '基因', '檢測', 'ngs', '治療', '打針', '需要嗎', '適用']
         ],
-        weight: 6,
-        answer: '<strong>王禹期醫師說明：兒童身材矮小與 NGS 基因檢測的關聯</strong><br><br>孩子身高長期低於生長曲線第 3 百分位，或每年長高速度明顯落後，除了營養、睡眠或家族體質因素外，部分可能與特定遺傳基因相關（如 <em>SHOX</em> 基因異常、努南氏症候群、透納氏症或骨骼發育相關基因）。<br><br>• <strong>為什麼生長評估有時會建議做 NGS？</strong><br>1. <strong>確認是否適合施打生長激素</strong>：找出確切病因後，能更精準預測生長激素的治療反應。<br>2. <strong>排除用藥禁忌症（守護安全）</strong>：極少數特殊基因症候群（如特定染色體不穩定或腫瘤易感體質）並不適合常規使用生長激素，提早確認能避免潛在風險。<br>3. <strong>協助評估健保或專案補助資格</strong>：部分明確基因確診之症候群，可作為後續專科治療與追蹤規劃的重要依據。<br><br>就診時建議攜帶<strong>兒童健康手冊（歷年身高體重紀錄）與骨齡 X 光報告</strong>與王醫師討論喔！'
+        weight: 8,
+        answer: '<strong>王禹期醫師用藥衛教：生長激素適應症、起始年齡、副作用與基因檢測</strong><br><br>• <strong>哪些疾病可能需要使用生長激素？</strong><br>1. <strong>非罕見疾病</strong>：生長激素缺乏症、胎兒小於妊娠年齡（SGA，出生後未自然追趕生長）、特發性身材矮小（ISS，與多項基因相關）、<em>SHOX</em> 基因缺乏、透納氏症（Turner syndrome）。<br>2. <strong>罕見疾病</strong>：<strong>小胖威利症候群（PWS）</strong>（目前建議愈早開始，例如 <strong>6 個月大</strong>使用，對神經發展、體組成與肥胖、代謝風險及最終成人身高皆愈好）、<strong>努南氏症（Noonan）</strong>（常見 <em>PTPN11</em>、<em>SOS1</em>、<em>RAF1</em> 等基因相關）。<br><br>• <strong>幾歲開始治療比較好？</strong>：沒有統一固定年齡，醫師會綜合生長曲線、生長速度、骨齡與剩餘生長空間評估；若確認有適應症，<strong>建議及早評估掌握時機，切勿等到青春期後才關注</strong>！<br><br>• <strong>需定期追蹤的 4 大副作用警訊</strong>：<br>1. <strong>血糖變化</strong>：可能影響胰島素敏感性。<br>2. <strong>頭痛</strong>：少數可能與顱內壓升高有關。<br>3. <strong>脊椎側彎</strong>：原有脊椎側彎者，生長快速期需特別追蹤。<br>4. <strong>股骨頭骨骺滑脫（極少數）</strong>：若出現髖部、鼠蹊部或膝蓋疼痛、跛行，或持續頭痛，請儘速回診評估！<br><br>• <strong>基因檢測的價值</strong>：釐清矮小背後的遺傳原因（如 <em>SHOX</em>、努南氏症基因），協助醫師評估治療安全與方向！'
       },
       {
         id: 'adhd_explained',
@@ -1354,11 +1355,11 @@
         title: '新生兒篩檢異常、蠶豆症、地中海貧血與唐氏症',
         patterns: [
           '新生兒篩檢沒過', '新生兒篩檢異常', '足跟血複檢', '蠶豆症', 'g6pd', '地中海貧血',
-          '海洋性貧血', '唐氏症', '苯酮尿症', '甲狀腺低下', '足跟血'
+          '海洋性貧血', '唐氏症', '苯酮尿症', '足跟血'
         ],
         coreKeywords: ['新生兒篩檢', '足跟血', '複檢', '蠶豆症', 'g6pd', '地中海貧血', '海洋性貧血', '唐氏症', '苯酮尿症'],
         conceptGroups: [
-          ['新生兒篩檢', '足跟血', '蠶豆症', 'g6pd', '地中海貧血', '唐氏症', '甲狀腺低下'],
+          ['新生兒篩檢', '足跟血', '蠶豆症', 'g6pd', '地中海貧血', '唐氏症'],
           ['異常', '複檢', '需要做ngs嗎', '差別', '基因', '怎麼辦', '檢查']
         ],
         weight: 6,
@@ -1577,6 +1578,67 @@
         answer: '<strong>高雄榮總兒童遺傳科：完整就醫與 NGS 檢測 5 步驟指南</strong><br><br>想為孩子評估或安排次世代基因定序（NGS），只需跟著以下 5 個簡單步驟即可：<br><br>1. <strong>掛號就診（掛哪一科？）</strong>：預約高雄榮總<strong>「兒童醫學部 — 兒童遺傳科（王禹期醫師）」</strong>，或由原本看診的小兒神經、心臟、腎臟、眼科醫師轉介。看診時請攜帶<strong>兒童健康手冊與過往檢查報告</strong>。<br>2. <strong>門診評估與知情討論</strong>：王醫師會詳細評估孩子的病況與家族史，說明最合適的檢測方案（如特定 Panel、WES 或 Trio 三人定序）、自費金額與補助資格。<br>3. <strong>簽署同意書與繳費</strong>：與家人討論確認願意受檢後，填寫檢測申請單、簽署知情同意書並辦理繳費。<br>4. <strong>門診當天採檢與送檢</strong>：於兒科抽血櫃檯採集少量靜脈血（約 3～5 c.c.；若怕打針可評估免打針口腔黏膜拭子），採完即可回家，院方將妥善寄送至認證實驗室進行定序分析。<br>5. <strong>回診聽取專科報告解說（約 2～12 週）</strong>：報告完成後會安排回診，由王禹期醫師親自以中文白話詳解結果，並規劃後續精準治療、早療或追蹤計畫！'
       },
       {
+        id: 'thyroid_levothyroxine_duox2',
+        title: '甲狀腺素用藥衛教：先天性甲狀腺低下 (CHT)、呆小症與 DUOX2 基因停藥評估（王禹期醫師提供）',
+        patterns: [
+          '甲狀腺素', '甲狀腺低下', '先天性甲狀腺低下', '先天性甲狀腺功能低下', 'levothyroxine', '左旋甲狀腺素',
+          '呆小症', 'duox2', '甲狀腺要吃藥一輩子嗎', '甲狀腺吃一輩子', '甲狀腺停藥', '甲狀腺副作用', '甲狀腺基因'
+        ],
+        coreKeywords: ['甲狀腺素', '甲狀腺低下', '甲狀腺', 'levothyroxine', '呆小症', 'duox2', 'cht'],
+        conceptGroups: [
+          ['甲狀腺素', '甲狀腺低下', '甲狀腺', 'levothyroxine', '呆小症', 'duox2'],
+          ['副作用', '吃一輩子', '停藥', '基因', '沒治療', '成因', '規律服藥', '怎麼辦', '是什麼']
+        ],
+        weight: 8,
+        answer: '<strong>王禹期醫師用藥衛教：先天性甲狀腺低下（CHT）、甲狀腺素與台灣常見 DUOX2 基因</strong><br><br>• <strong>為什麼一定要治療？（預防呆小症）</strong>：甲狀腺素對嬰幼兒<strong>腦部發育、智力、神經成熟與身高</strong>至關重要。出生初期常無明顯外觀症狀，但若未及時治療，可能造成<strong>呆小症與不可逆的神經發展損傷</strong>。<br>• <strong>常用藥物（左旋甲狀腺素 Levothyroxine）安全嗎？</strong>：甲狀腺素是人體原本就需要的荷爾蒙，<strong>藥性輕微、規則追蹤不太有副作用</strong>；但若劑量過多可能出現心悸、躁動或睡眠問題。<strong>切記：家長請勿自行減藥、停藥或調整劑量</strong>，需定期抽血由醫師微調！<br>• <strong>需要吃藥一輩子嗎？與台灣常見 <em>DUOX2</em> 基因的關聯</strong>：<br><strong>不一定！</strong>部分孩子屬於「暫時性」低下，長大後功能可能逐漸恢復。台灣常見的 <strong><em>DUOX2</em> 基因變異</strong>參與甲狀腺素製造，透過基因檢測確認後，可協助醫師評估是否為暫時性並討論<strong>提早停藥的機會</strong>！<br>• <strong>特別提醒</strong>：即使驗到 <em>DUOX2</em> 變異，表現差異仍很大，不代表一定能馬上停藥，仍須結合抽血甲狀腺功能由王醫師專業評估！'
+      },
+      {
+        id: 'folic_acid_mthfr',
+        title: '葉酸用藥衛教：維生素 B9、同半胱胺酸與台灣常見 MTHFR 基因變異（王禹期醫師提供）',
+        patterns: [
+          '葉酸', '維生素b9', 'mthfr', 'c677t', 'a1298c', '同半胱胺酸', 'homocysteine',
+          '葉酸代謝', '葉酸基因', '中風基因', '終生吃葉酸', '為什麼要吃葉酸'
+        ],
+        coreKeywords: ['葉酸', '維生素b9', 'mthfr', 'c677t', 'a1298c', '同半胱胺酸', 'homocysteine'],
+        conceptGroups: [
+          ['葉酸', '維生素b9', 'mthfr', 'c677t', 'a1298c', '同半胱胺酸'],
+          ['是什麼', '基因', '變異', '中風', '補充', '吃', '檢測', '代謝', '幫助']
+        ],
+        weight: 8,
+        answer: '<strong>王禹期醫師用藥衛教：葉酸（維生素 B9）與台灣常見 MTHFR 基因變異</strong><br><br>• <strong>什麼是葉酸？</strong>：葉酸屬於維生素 B 群（維生素 B9），參與人體 DNA 合成、細胞分裂與紅血球生成，對兒童快速成長發育極為重要。<br>• <strong>台灣常見點位：<em>MTHFR</em> 基因變異（<em>C677T</em>、<em>A1298C</em>）</strong>：<br><em>MTHFR</em> 負責製造葉酸代謝酵素，同時參與<strong>同半胱胺酸（Homocysteine）</strong>的代謝。當基因出現特定變異使酵素活性降低、加上葉酸攝取不足時，可能導致同半胱胺酸累積，使<strong>中風機率高達一般人的數倍</strong>！<br>• <strong>基因檢測後的精準預防建議</strong>：若經基因檢測確認為帶因者或帶有兩個變異點位，王醫師建議經評估後<strong>終生規律補充葉酸</strong>，即可有效協助代謝、大幅降低未來中風風險！檢測結果也需搭配實際營養狀態與抽血同半胱胺酸數值一併由專科醫師判讀。'
+      },
+      {
+        id: 'cholesterol_statin_fh',
+        title: '膽固醇用藥衛教：家族性高膽固醇血症、Statin 藥物副作用與家族級聯篩檢（王禹期醫師提供）',
+        patterns: [
+          '高膽固醇', '家族性高膽固醇', '家族性高膽固醇血症', 'statin', '史他汀', '降血脂藥', '降膽固醇藥',
+          '壞膽固醇', 'ldl', 'ldlr', 'apob', 'pcsk9', 'hefh', 'hofh', '家族級聯篩檢', '級聯篩檢',
+          'statin副作用', '深色尿液', '肌肉痠痛'
+        ],
+        coreKeywords: ['高膽固醇', '膽固醇', 'statin', '史他汀', '降血脂', 'ldl', 'ldlr', 'apob', 'pcsk9', 'hefh', 'hofh', '級聯篩檢'],
+        conceptGroups: [
+          ['高膽固醇', '膽固醇', 'statin', '史他汀', 'ldl', 'ldlr', 'apob', 'pcsk9', '血脂'],
+          ['藥物', '副作用', '基因', '遺傳', '家族', '篩檢', '是什麼', '治療', '肌肉', '肝功能']
+        ],
+        weight: 8,
+        answer: '<strong>王禹期醫師用藥衛教：家族性高膽固醇血症、Statin 藥物與「篩檢一人、保護全家」</strong><br><br>• <strong>什麼是家族性高膽固醇血症（FH）？</strong>：即使年紀很輕、飲食正常，血液中低密度脂蛋白膽固醇（<strong>LDL-C 壞膽固醇</strong>）仍明顯偏高，長期恐增加動脈硬化與心血管風險。多為體染色體顯性遺傳，常見相關基因為 <strong><em>LDLR</em>（最常見）、<em>APOB</em>、<em>PCSK9</em></strong>（帶一份突變為異合子 HeFH；帶兩份為同合子 HoFH，風險更高更早發）。<br>• <strong>Statin 類藥物的作用與副作用提醒</strong>：<br>Statin 透過抑制肝臟合成膽固醇、加速清除血液 LDL-C，整體安全性良好。但少數人可能出現：<strong>1. 肌肉痠痛或無力；2. 肝功能指數上升；3. 少數嚴重肌肉損傷；4. 血糖變化</strong>。<strong>若服藥後出現明顯肌肉疼痛、無力或深色尿液，請儘速回診</strong>，醫師會視情況抽血檢查肝功能與肌酸激酶（CK）調整用藥。<br>• <strong>基因檢測的超強力量「家族級聯篩檢」</strong>：只要孩子透過 NGS 找出家族致病點位（例如 <em>LDLR</em>），父母與親屬便能針對該單一點位做精準便宜的 <strong>Sanger 單點定序</strong>確診，及早揪出未發病的高風險家人好好治療，<strong>篩檢一人、保護全家</strong>！'
+      },
+      {
+        id: 'medication_overview_guide',
+        title: '王禹期醫師「罕病精準用藥衛教」總覽（生長激素／甲狀腺素／葉酸／Statin）',
+        patterns: [
+          '用藥衛教', '用藥知識', '有哪些藥物', '罕病用藥', '精準用藥', '常見藥物', '藥物介紹',
+          '藥物衛教', '治療藥物有哪些', '用藥相關'
+        ],
+        coreKeywords: ['用藥衛教', '用藥知識', '罕病用藥', '精準用藥', '藥物衛教', '用藥相關', '藥物介紹'],
+        conceptGroups: [
+          ['用藥', '藥物', '吃藥'],
+          ['衛教', '知識', '介紹', '有哪些', '指南', '總覽', '整理']
+        ],
+        weight: 7,
+        answer: `<strong>王禹期醫師整理：兒科基因精準醫療「四大常見用藥衛教」導覽</strong><br><br>不同基因異常對應的精準藥物完全不同！請直接點擊下方主題，快速了解作用、注意事項與基因關聯：<div class="flex flex-wrap gap-1.5 mt-2.5"><button onclick="askBot('生長激素幾歲打？有哪些副作用與適應症？')" class="text-xs bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 px-2.5 py-1.5 rounded-xl font-bold transition">📏 生長激素（身高／小胖威利／努南氏）</button><button onclick="askBot('先天性甲狀腺低下要吃藥一輩子嗎？DUOX2基因是什麼？')" class="text-xs bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 px-2.5 py-1.5 rounded-xl font-bold transition">🦋 甲狀腺素（CHT／呆小症／DUOX2）</button><button onclick="askBot('什麼是葉酸與MTHFR基因變異？會影響中風嗎？')" class="text-xs bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 px-2.5 py-1.5 rounded-xl font-bold transition">🍀 葉酸（B9／MTHFR 預防中風）</button><button onclick="askBot('家族性高膽固醇血症與Statin藥物副作用？家族級聯篩檢？')" class="text-xs bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 px-2.5 py-1.5 rounded-xl font-bold transition">❤️ 降膽固醇 Statin（LDLR／保護全家）</button></div>`
+      },
+      {
         id: 'greeting',
         title: '打招呼與問候',
         patterns: ['你好', '您好', '嗨', '哈囉', '早安', '午安', '晚安', 'hello', 'hi', 'hey'],
@@ -1669,7 +1731,7 @@
         ];
 
         // Check if query asks specifically about a medical term / disease (and isn't primarily asking about general insurance/fee)
-        const isPureCostOrLogistics = ['費用', '多少錢', '保險', '理賠', '抽血痛', '空腹', '掛號', '門診時間'].some(k => norm.includes(k));
+        const isPureCostOrLogistics = ['費用', '多少錢', '保險', '理賠', '抽血痛', '空腹', '掛號', '門診時間', '生長激素', '甲狀腺', '葉酸', 'statin', '史他汀', '高膽固醇', 'duox2', 'mthfr', 'ldlr', 'apob', 'pcsk9', '呆小症', '用藥衛教'].some(k => norm.includes(k));
         if (!isPureCostOrLogistics) {
           for (const term of medicalTermGlossary) {
             if (term.triggers.some(t => norm.includes(t))) {
@@ -1776,6 +1838,10 @@
         { icon: '🧬', text: '常見罕見疾病有哪些？兒科五大類介紹', query: '罕見疾病有哪些？' },
         { icon: '💊', text: '萬一確診有藥可以治療嗎？罕病有救嗎？', query: '萬一確診有藥可以治療嗎？有哪些罕見疾病現在能醫？' },
         { icon: '🎯', text: '找到致病基因的機率大概多少？確診率？', query: '找到致病基因的機率大概多少？確診率高嗎？' },
+        { icon: '📏', text: '生長激素幾歲打？有哪些副作用與適應症？', query: '生長激素幾歲打？有哪些副作用與適應症？' },
+        { icon: '🦋', text: '先天性甲狀腺低下要吃藥一輩子嗎？DUOX2 基因？', query: '先天性甲狀腺低下要吃藥一輩子嗎？DUOX2基因是什麼？' },
+        { icon: '🍀', text: '什麼是葉酸與 MTHFR 基因變異？會影響中風嗎？', query: '什麼是葉酸與MTHFR基因變異？會影響中風嗎？' },
+        { icon: '❤️', text: '家族性高膽固醇與 Statin 副作用？家族篩檢？', query: '家族性高膽固醇血症與Statin藥物副作用？家族級聯篩檢？' },
         { icon: '🌱', text: '驗出來正常但依然遲緩怎麼辦？是不是沒病？', query: '基因驗出來正常，但孩子依然有發展遲緩怎麼辦？是不是沒病？' }
       ],
       report: [
