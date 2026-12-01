@@ -933,7 +933,8 @@
         .replace(/請問/g, '')
         .replace(/不好意思/g, '')
         .replace(/想了解/g, '')
-        .replace(/發育遲緩/g, '發展遲緩');
+        .replace(/發育遲緩/g, '發展遲緩')
+        .replace(/那些/g, '哪些');
     }
 
     // 2. Comprehensive AI Knowledge Base with High-Intent Keywords & Pattern Matching
@@ -1628,15 +1629,15 @@
         title: '王禹期醫師「罕病精準用藥衛教」總覽（生長激素／甲狀腺素／葉酸／Statin）',
         patterns: [
           '用藥衛教', '用藥知識', '有哪些藥物', '罕病用藥', '精準用藥', '常見藥物', '藥物介紹',
-          '藥物衛教', '治療藥物有哪些', '用藥相關'
+          '藥物衛教', '治療藥物有哪些', '用藥相關', '需要吃哪些藥', '要吃哪些藥', '會吃哪些藥', '吃哪些藥', '有哪些藥', '需要吃什麼藥', '會吃什麼藥', '用什麼藥', '吃什麼藥'
         ],
-        coreKeywords: ['用藥衛教', '用藥知識', '罕病用藥', '精準用藥', '藥物衛教', '用藥相關', '藥物介紹'],
+        coreKeywords: ['用藥衛教', '用藥知識', '罕病用藥', '精準用藥', '藥物衛教', '用藥相關', '藥物介紹', '吃哪些藥', '有哪些藥', '吃什麼藥', '用什麼藥'],
         conceptGroups: [
-          ['用藥', '藥物', '吃藥'],
-          ['衛教', '知識', '介紹', '有哪些', '指南', '總覽', '整理']
+          ['用藥', '藥物', '吃藥', '藥'],
+          ['衛教', '知識', '介紹', '有哪些', '哪些', '什麼', '指南', '總覽', '整理']
         ],
         weight: 7,
-        answer: `<strong>王禹期醫師整理：兒科基因精準醫療「四大常見用藥衛教」導覽</strong><br><br>不同基因異常對應的精準藥物完全不同！請直接點擊下方主題，快速了解作用、注意事項與基因關聯：<div class="flex flex-wrap gap-1.5 mt-2.5"><button onclick="askBot('生長激素幾歲打？有哪些副作用與適應症？')" class="text-xs bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 px-2.5 py-1.5 rounded-xl font-bold transition">📏 生長激素（身高／小胖威利／努南氏）</button><button onclick="askBot('先天性甲狀腺低下要吃藥一輩子嗎？DUOX2基因是什麼？')" class="text-xs bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 px-2.5 py-1.5 rounded-xl font-bold transition">🦋 甲狀腺素（CHT／呆小症／DUOX2）</button><button onclick="askBot('什麼是葉酸與MTHFR基因變異？會影響中風嗎？')" class="text-xs bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 px-2.5 py-1.5 rounded-xl font-bold transition">🍀 葉酸（B9／MTHFR 預防中風）</button><button onclick="askBot('家族性高膽固醇血症與Statin藥物副作用？家族級聯篩檢？')" class="text-xs bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 px-2.5 py-1.5 rounded-xl font-bold transition">❤️ 降膽固醇 Statin（LDLR／保護全家）</button></div>`
+        answer: `<strong>王禹期醫師整理：兒科基因精準醫療「四大常見用藥衛教」導覽</strong><br><br>不同基因異常對應的精準藥物完全不同（實際處方仍須由王禹期醫師依個別病況評估，請勿自行購藥喔！）。請直接點擊下方主題，快速了解王醫師整理的四大常見精準用藥衛教：<div class="flex flex-wrap gap-1.5 mt-2.5"><button onclick="askBot('生長激素幾歲打？有哪些副作用與適應症？')" class="text-xs bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 px-2.5 py-1.5 rounded-xl font-bold transition">📏 生長激素（身高／小胖威利／努南氏）</button><button onclick="askBot('先天性甲狀腺低下要吃藥一輩子嗎？DUOX2基因是什麼？')" class="text-xs bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 px-2.5 py-1.5 rounded-xl font-bold transition">🦋 甲狀腺素（CHT／呆小症／DUOX2）</button><button onclick="askBot('什麼是葉酸與MTHFR基因變異？會影響中風嗎？')" class="text-xs bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 px-2.5 py-1.5 rounded-xl font-bold transition">🍀 葉酸（B9／MTHFR 預防中風）</button><button onclick="askBot('家族性高膽固醇血症與Statin藥物副作用？家族級聯篩檢？')" class="text-xs bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 px-2.5 py-1.5 rounded-xl font-bold transition">❤️ 降膽固醇 Statin（LDLR／保護全家）</button></div>`
       },
       {
         id: 'greeting',
@@ -1659,7 +1660,7 @@
         const norm = normalizeQuery(raw);
 
         // A. Guardrail for prescription / medical emergencies
-        const emergencyKeywords = ['吃什麼藥', '開什麼藥', '處方劑量', '藥量多少', '發燒幾度', '急性抽搐', '休克', '救命', '急救', '昏迷'];
+        const emergencyKeywords = ['開什麼藥', '處方劑量', '藥量多少', '吃幾顆', '發燒幾度', '急性抽搐', '休克', '救命', '急救', '昏迷'];
         if (emergencyKeywords.some(k => norm.includes(k))) {
           const guardReply = '⚠️ 提醒您：醫療診斷與用藥處置涉及小朋友當前的即時生理狀況與體質，AI 小幫手無法提供個別醫療診斷或用藥建議。若孩子有急性症狀，請立即向門診王禹期醫師或急診醫護人員尋求協助！';
           appendBotMessage(guardReply);
@@ -1798,7 +1799,7 @@
           reply = bestItem.answer;
         } else {
           // Check if query is related to pediatric healthcare / clinic topics or completely off-topic
-          const clinicalContextKeywords = ['孩子', '小孩', '小朋友', '寶寶', '兒', '病', '痛', '看診', '門診', '掛號', '醫師', '醫生', '醫院', '健檢', '體檢', '檢查', '檢測', '基因', '遺傳', 'dna', 'ngs', 'wes', 'wgs', '染色體', '外顯子', '定序', '抽血', '黏膜', '報告', '生病', '遲緩', '發展', '罕見', '罕病', '補助', '保險', '理賠', '住院', '費用', '多少錢', '自費', '治療', '確診', '懷孕', '孕婦', '榮總', '王禹期', '王醫師'];
+          const clinicalContextKeywords = ['孩子', '小孩', '小朋友', '寶寶', '兒', '病', '痛', '看診', '門診', '掛號', '醫師', '醫生', '醫院', '健檢', '體檢', '檢查', '檢測', '基因', '遺傳', 'dna', 'ngs', 'wes', 'wgs', '染色體', '外顯子', '定序', '抽血', '黏膜', '報告', '生病', '遲緩', '發展', '罕見', '罕病', '補助', '保險', '理賠', '住院', '費用', '多少錢', '自費', '治療', '確診', '懷孕', '孕婦', '榮總', '王禹期', '王醫師', '藥', '用藥', '吃藥', '副作用', '身高', '長高'];
           const isClinicalRelated = clinicalContextKeywords.some(k => norm.includes(k));
 
           if (isClinicalRelated) {
